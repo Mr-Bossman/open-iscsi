@@ -66,6 +66,7 @@ user: deprecation_msg iscsiuio/Makefile
 	$(MAKE) $(MFLAGS) -C etc
 	$(MAKE) $(MFLAGS) -C iscsiuio
 	$(MAKE) $(MFLAGS) -C doc
+	$(MAKE) $(MFLAGS) -C libiscsi
 	@echo
 	@echo "Compilation complete                 Output file"
 	@echo "-----------------------------------  ----------------"
@@ -86,6 +87,7 @@ iscsiuio/configure: iscsiuio/configure.ac iscsiuio/Makefile.am
 force: ;
 
 clean distclean:
+	$(MAKE) $(MFLAGS) -C libiscsi $@
 	$(MAKE) $(MFLAGS) -C sysdeps $@
 	$(MAKE) $(MFLAGS) -C utils $@
 	$(MAKE) $(MFLAGS) -C usr $@

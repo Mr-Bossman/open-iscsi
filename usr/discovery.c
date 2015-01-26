@@ -37,6 +37,7 @@
 #include "types.h"
 #include "iscsi_proto.h"
 #include "initiator.h"
+#include "config.h"
 #include "log.h"
 #include "idbm.h"
 #include "iscsi_settings.h"

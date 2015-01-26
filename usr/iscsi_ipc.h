@@ -175,4 +175,6 @@ struct iscsi_ipc {
 			 char *host_stats);
 };
 
+extern struct iscsi_ipc *ipc;
+
 #endif /* ISCSI_IPC_H */
