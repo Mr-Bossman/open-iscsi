@@ -1034,7 +1034,7 @@ static int qedi_read(nic_t *nic, packet_t *pkt)
 
 	ILOG_DEBUG(PFX "%s:hw_prod %d bd_prod %d, rx_pkt_idx %d, rxlen %d",
 		  nic->log_name, hw_prod, bd_prod, rx_bd->rx_pkt_index, len);
-	ILOG_DEBUG(PFX "%s: sw_con %d bd_cons %d num BD %d",
+	ILOG_DEBUG(PFX "%s: sw_con %d bd_cons %d num BD %lu",
 		  nic->log_name, sw_cons, bd_cons, QEDI_NUM_RX_BD);
 
 	if (bd_cons != bd_prod) {
