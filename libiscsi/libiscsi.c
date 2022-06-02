@@ -258,7 +258,7 @@ int libiscsi_discover_firmware(struct libiscsi_context *context,
 	struct libiscsi_node *new_node = new_nodes;
 	/* in one loop, add nodes to idbm and create libiscsi_node entries */
 	list_for_each_entry(rec, &rec_list, list) {
-		CHECK(idbm_add_node(rec, NULL, 1 /* overwrite */));
+		CHECK(idbm_add_node(rec, &drec, 1 /* overwrite */));
 
 		strlcpy(new_node->name, rec->name, LIBISCSI_VALUE_MAXLEN);
 		new_node->tpgt = rec->tpgt;
