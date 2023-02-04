@@ -44,7 +44,7 @@ INAME_DEST_FILE		= $(DESTDIR)$(HOMEDIR)/initiatorname.iscsi
 all: $(SYSTEMD_SOURCES) $(SYSTEMD_GENERATED_SERVICE_FILES)
 
 $(SYSTEMD_GENERATED_SERVICE_FILES): systemd/%.service: systemd/%.service.template
-	$(SED) -e 's:@SBINDIR@:$(SBINDIR):' $? > $@
+	$(SED) -e 's:@SBINDIR@:$(SBINDIR):; s:@DBROOT@:$(DBROOT):' $? > $@
 
 install_etc: $(DESTDIR)$(HOMEDIR) $(ETC_DEST_FILES)
 
