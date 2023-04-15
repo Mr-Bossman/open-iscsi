@@ -101,11 +101,10 @@ endif
 # do not depend on anything local
 #
 libsysdeps = static_library('sysdeps', sysdeps_files,
-  include_directories: [usr_inc, main_inc, lib_inc],
-  c_args: '-Wno-all')
+  include_directories: [usr_inc, main_inc, lib_inc])
 libfwparam = static_library('fwparam', fwparam_files,
   include_directories: [usr_inc, main_inc, lib_inc],
-  c_args: [genl_cargs, '-Wno-all'])
+  c_args: genl_cargs)
 
 #
 # build libopeniscsiusr, since it does not
