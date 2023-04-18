@@ -9,8 +9,7 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 ExecStart=@SBINDIR@/iscsiadm -m node --loginall=automatic -W
-ExecStop=@SBINDIR@/iscsiadm -m node --logoutall=automatic
-ExecStop=@SBINDIR@/iscsiadm -m node --logoutall=manual
+ExecReload=@SBINDIR@/iscsiadm -m node --loginall=automatic -W
 SuccessExitStatus=21 15
 RemainAfterExit=true
 
