@@ -7,7 +7,7 @@ ConditionDirectoryNotEmpty=@DBROOT@/nodes
 [Service]
 Type=oneshot
 RemainAfterExit=true
-ExecStart=@SBINDIR@/systemctl start --no-block --job-mode=fail iscsi.service
+ExecStart=/usr/bin/systemctl start --no-block --job-mode=fail iscsi.service
 
 [Install]
 WantedBy=sysinit.target
