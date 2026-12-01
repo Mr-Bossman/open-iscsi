@@ -63,9 +63,11 @@ conf.set('IQN_PREFIX', iqn_prefix)
 if get_option('iscsiuio')
   conf.set('ISCSIUIO_SERVICE', 'iscsiuio.service ')
   conf.set('ISCSIUIO_MAN', 'man:iscsiuio(8) ')
+  conf.set('ISCSIUIO_SOCKET', ' iscsiuio.socket')
 else
   conf.set('ISCSIUIO_SERVICE', '')
   conf.set('ISCSIUIO_MAN', '')
+  conf.set('ISCSIUIO_SOCKET', '')
 endif
 
 # set up general C args
@@ -278,7 +280,14 @@ if not no_systemd
 endif
 
 # the iscsid.conf config file
-install_data(iscsi_etc_config_file_src, install_dir: home_dir)
+foreach k,v: iscsi_etc_config_file_arr
+  configure_file(
+    input: v,
+    output: k,
+    configuration: conf,
+    install: true,
+    install_dir: home_dir)
+endforeach
 
 # create a *unique* initiatorname file
 if not meson.is_cross_build()

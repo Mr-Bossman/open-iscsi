@@ -18,7 +18,7 @@
 # the time then leave this attribute commented out.
 #
 # Default for Fedora and RHEL. Uncomment to activate.
-iscsid.startup = /bin/systemctl start iscsid.socket iscsiuio.socket
+iscsid.startup = /bin/systemctl start iscsid.socket@ISCSIUIO_SOCKET@
 #
 # Default for Debian and Ubuntu. Uncomment to activate.
 # iscsid.startup = /bin/systemctl start iscsid.socket
